@@ -9,7 +9,7 @@ data = response.json()["data"]["objects"]
 
 with open("countries.json", "w") as file:
     json.dump(data, file)
-path = "week-9/data/countries.json"
+path = "C:\\Umbreen\\python-intro-homework\\week-9\\assignment-9\\countries.json"
 
 if os.path.exists(path):
     with open(path, "r") as file:
