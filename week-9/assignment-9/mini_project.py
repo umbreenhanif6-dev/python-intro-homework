@@ -46,12 +46,10 @@ def country_explorer():
             guess = input("Enter the country name to search: ").lower()
             found = False 
             for country in c_list:
-                if guess in country["name"]:
+                if guess in country["name"].lower():
                     found = True 
-                    break
-            if found: 
-                print(f"Name: {country['name']}, Capital: {country['capital']}, Region: {country['region']}, Population: {country['population']}")
-            else: 
+                    print(f"Name: {country['name']}, Capital: {country['capital']}, Region: {country['region']}, Population: {country['population']}")
+            if not found:
                 print("Country not found. Try again")
 
         elif choice == 2:
