@@ -20,8 +20,8 @@ c_list = []
 
 for item in info["data"]["objects"]:
     name = item.get("names", {}).get("common")
-    capitals = item.get("capitals", [])
-    capital = capitals[0] if capitals else "N/A"
+    capitals = item.get("capitals", ["name"])
+    capital = capitals[0]["name"] if capitals else "N/A"
     region = item.get("region")
     population = item.get("population")
 
@@ -39,10 +39,10 @@ def country_explorer():
         print("2. Filter by region")
         print("3. Quit")
     
-        choice = int(input("Choose an option (1-3): "))
+        choice = input("Choose an option (1-3): ")
         
 
-        if choice == 1:
+        if choice == "1":
             guess = input("Enter the country name to search: ").lower()
             found = False 
             for country in c_list:
@@ -52,7 +52,7 @@ def country_explorer():
             if not found:
                 print("Country not found. Try again")
 
-        elif choice == 2:
+        elif choice == "2":
             filter_region = input("Enter the region to filter by (e.g., Europe, Asia): ").lower()
             filtered_countries = [country for country in c_list if country['region'].lower() == filter_region]
 
@@ -72,7 +72,7 @@ def country_explorer():
             else:
                 print("No countries found in that region.")
             
-        elif choice == 3:
+        elif choice == '3":
             print("Exiting Country Explorer.")
             break
 
