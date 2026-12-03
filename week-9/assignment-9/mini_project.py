@@ -72,7 +72,7 @@ def country_explorer():
             else:
                 print("No countries found in that region.")
             
-        elif choice == '3":
+        elif choice == "3":
             print("Exiting Country Explorer.")
             break
 
